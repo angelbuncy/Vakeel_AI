@@ -1,0 +1,201 @@
+.container {
+  display: flex;
+  height: calc(100vh - 120px);
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.leftPanel {
+  flex: 0.58;
+  display: flex;
+  flex-direction: column;
+}
+
+.rightPanel {
+  flex: 0.42;
+  position: sticky;
+  top: 40px;
+  height: 100%;
+}
+
+/* ---- Stage Bar ---- */
+.stageBar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  position: relative;
+}
+
+.stageBar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border-default);
+  z-index: 1;
+}
+
+.stageIndicator {
+  background: var(--bg-surface);
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  z-index: 2;
+  transition: color var(--duration-normal);
+}
+
+.stageIndicator[data-active="true"] {
+  color: var(--accent-gold);
+}
+
+.stageIndicator[data-completed="true"] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* ---- Chat Area ---- */
+.chatArea {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+  scroll-behavior: smooth;
+}
+
+/* ---- Agent Message ---- */
+.agentMessage {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  max-width: 90%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Softer shadow for light mode visibility */
+  animation: slideIn var(--duration-normal) var(--ease-out-expo);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.agentLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.agentLabel svg {
+  color: var(--accent-gold);
+}
+
+.messageText {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ---- Options & Form ---- */
+.optionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.chatForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.chatSubmit {
+  align-self: flex-end;
+}
+
+/* ---- User Message ---- */
+.userMessage {
+  align-self: flex-end;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  max-width: 80%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+/* ---- Analysis Block ---- */
+.analysisBlock {
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-top: var(--space-2);
+}
+
+/* ---- Document Preview ---- */
+.docPreview {
+  height: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.docHeader {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.docActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.docContent {
+  flex: 1;
+  padding: var(--space-8) var(--space-8);
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  background: var(--bg-surface);
+  position: relative;
+}
+
+.emptyDoc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-muted);
+  text-align: center;
+  font-family: var(--font-body);
+}
+
+.emptyDoc svg {
+  margin-bottom: var(--space-4);
+  opacity: 0.5;
+}

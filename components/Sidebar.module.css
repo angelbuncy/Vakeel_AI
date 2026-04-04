@@ -1,0 +1,137 @@
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.topSection {
+  padding: 24px 20px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  display: block;
+}
+
+.roleBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-top: 4px;
+  display: block;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: var(--space-6);
+}
+
+.navGroup {
+  border-top: 1px solid var(--border-subtle);
+  padding: 8px 0;
+}
+
+.navGroupLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  padding: 16px 20px 8px;
+}
+
+.navItem {
+  display: block;
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all 0.15s var(--ease-smooth);
+}
+
+.navItem:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border-left-color: var(--accent-gold);
+}
+
+.navItem[data-active="true"] {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border-left-color: var(--accent-gold);
+}
+
+.bottomSection {
+  border-top: 1px solid var(--border-subtle);
+  padding: 16px 20px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.userRole {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.signOutBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+  text-align: left;
+  transition: color var(--duration-fast);
+}
+
+.signOutBtn:hover {
+  color: var(--danger);
+}
